@@ -1,28 +1,44 @@
+
 # FSCSS Snake_case Properties
+
 A comprehensive FSCSS library that enables writing CSS properties in snake_case notation (Python/Ruby style), automatically converting them to their standard kebab-case equivalents.
+
 ## Overview
-This library provides a clean and readable way to write CSS in FSCSS using snake_case property names, making your styles more consistent with Python, Ruby, or database naming conventions. It includes support for over 500 CSS properties, covering everything from basic layout to modern CSS features.
+
+This library provides a clean and readable way to write CSS in FSCSS using snake_case property names, making your styles more consistent with Python, Ruby, or database naming conventions. It includes support for over 400 CSS properties and FSCSS 1.2.5 shorthands, covering everything from basic layout to modern CSS features.
+
 ## Features
- * 300+ CSS Properties – Comprehensive coverage of CSS properties.
+
+ * 400+ CSS Properties – Comprehensive coverage of CSS properties.
+ * 1.2.5 Shorthands – snake_case names for FSCSS shorthands (`max_h`, `border_x`, `bg_size`, `rounded_tl`...) that the compiler expands to plain CSS.
  * Automatic Conversion – Seamless snake_case to kebab-case conversion.
  * Easy Integration – Simple import and usage.
  * Modern CSS Support – Includes Grid, Flexbox, Container Queries, and more.
  * Type-Safe – Works seamlessly with FSCSS's type system.
  * Readable – More natural for Python/Ruby developers.
+
 ## Installation
+
 ### Basic Import (FSCSS 1.1.16+)
+
 ```css
-/* Import the snake_case converter*/
+/* Import the snake_case converter */
 @import((snake_case) from snake_case)
 
 /* Or import everything */
 @import((*) from snake_case)
 ```
+
 ### Legacy Import (FSCSS system)
+
+```css
 @import(exec(_init snake_case))
+```
 
 ## Usage
+
 ### Basic Example
+
 ```css
 @import((*) from snake_case)
 
@@ -45,9 +61,12 @@ body {
   box_shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 ```
+
 ### Advanced Example with Modern CSS
-@import((snake_case) from snake_case))
+
 ```css
+@import((snake_case) from snake_case)
+
 .card {
   /* Layout */
   display: grid;
@@ -79,33 +98,104 @@ body {
   }
 }
 ```
+
+## Shorthands (FSCSS 1.2.5+)
+
+snake_case also works for the 1.2.5 shorthands. This library only renames the snake_case name to its hyphenated shorthand (`max_h` to `max-h`), and FSCSS 1.2.5 expands it to plain CSS at compile time.
+
+```css
+@import((snake_case) from snake_case)
+
+.card {
+  stack: 12px;
+  padding_x: 16px;
+  padding_y: 14px;
+  rounded: 12px;
+  bg: #12121a;
+  border_x: 1px solid rgba(255,255,255,.08);
+  max_w: 360px;
+}
+```
+
+Compiles to:
+
+```css
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border-radius: 12px;
+  background: #12121a;
+  border-left: 1px solid rgba(255,255,255,.08);
+  border-right: 1px solid rgba(255,255,255,.08);
+  max-width: 360px;
+}
+```
+
+| Group | snake_case names |
+|---|---|
+| Axis | `inset_x` `inset_y` `inset_safe` `margin_x` `margin_y` `padding_x` `padding_y` `gap_x` `gap_y` `scroll_mx` `scroll_my` `scroll_px` `scroll_py` `safe_x` `safe_y` |
+| Size | `min_w` `max_w` `min_h` `max_h` `size` `min_size` `max_size` |
+| Layout | `center` `stack` `hstack` `abs_center` `truncate` `cols` `rows` `auto_fit` `glass` `ring` |
+| Place / origin / object | `place_x` `place_y` `origin_x` `origin_y` `object_x` `object_y` `obj_fit` `obj_pos` |
+| Border | `border_x` `border_y` `border_t` `border_b` `border_l` `border_r` |
+| Border width / style / color | `bw_x` `bw_y` `bw_t` `bw_b` `bw_l` `bw_r`, same pattern for `bs_*` and `bc_*` |
+| Radius | `rounded_t` `rounded_b` `rounded_l` `rounded_r` `rounded_tl` `rounded_tr` `rounded_br` `rounded_bl` `radius_top` `radius_bottom` `radius_left` `radius_right` |
+| Background | `bg_x` `bg_y` `bg_size_x` `bg_size_y` `bg_color` `bg_image` `bg_repeat` `bg_pos` `bg_attachment` `bg_clip` `bg_origin` `bg_size` |
+
+Single-word aliases (`m`, `p`, `px`, `fs`, `fw`, `bg`, `rounded`, `shadow`, etc.) are already valid shorthands, so they need no snake_case entry. Side-scoped blocks (`top| ... |`) and `ratio-fit()` are syntax, not properties, so they work as documented in the [shorthands docs](https://fscss.devtem.org/shorthands).
+
 ## Supported Properties
+
 ### Layout & Display
+
  * display, position
  * top, right, bottom, left
  * z_index, float, clear
  * visibility, opacity
+
 ### Flexbox
+
  * flex_direction, justify_content, align_items
  * flex_wrap, flex_grow, flex_shrink, flex_basis
  * order, gap, row_gap, column_gap
+
 ### Grid
+
  * grid_template_columns, grid_template_rows
  * grid_auto_columns, grid_auto_rows, grid_auto_flow
  * grid_gap, grid_row, grid_column
+
 ### Typography
+
  * color, font_family, font_size, font_weight
  * text_align, text_decoration, text_transform
  * letter_spacing, word_spacing, line_height
+
 ### Background & Borders
+
  * background_color, background_image, background_size
  * border, border_width, border_style, border_color
  * border_radius, box_shadow
+
+### Shorthands (1.2.5+)
+
+ * Axis: inset_x, margin_x, padding_x, gap_x, safe_x and the _y variants
+ * Size: min_w, max_w, min_h, max_h, size
+ * Layout: stack, hstack, center, auto_fit, truncate
+ * Border: border_x, bw_x, bs_x, bc_x, rounded_tl and friends
+ * Background: bg_x, bg_size, bg_color and friends
+
 ---
+
 ## Complete Properties List
 
 <details>
-<summary>Click to view all supported properties (300+)</summary>
+<summary>Click to view all supported properties (400+)</summary>
 
 ```
 background_color
@@ -306,7 +396,7 @@ inherit
 unset
 revert
 line_clamp
-olverflow_scrolling
+overflow_scrolling
 tap_highlight_color
 text_size_adjust
 touch_callout
@@ -417,12 +507,101 @@ inset_block_end
 inset_inline_start
 inset_inline_end
 color_mix
+inset_x
+inset_y
+inset_safe
+margin_x
+margin_y
+padding_x
+padding_y
+gap_x
+gap_y
+scroll_mx
+scroll_my
+scroll_px
+scroll_py
+safe_x
+safe_y
+min_w
+max_w
+min_h
+max_h
+size
+min_size
+max_size
+obj_fit
+obj_pos
+center
+stack
+hstack
+abs_center
+truncate
+cols
+rows
+auto_fit
+glass
+ring
+place_x
+place_y
+origin_x
+origin_y
+object_x
+object_y
+border_x
+border_y
+border_t
+border_b
+border_l
+border_r
+bw_x
+bw_y
+bw_t
+bw_b
+bw_l
+bw_r
+bs_x
+bs_y
+bs_t
+bs_b
+bs_l
+bs_r
+bc_x
+bc_y
+bc_t
+bc_b
+bc_l
+bc_r
+rounded_t
+rounded_b
+rounded_l
+rounded_r
+rounded_tl
+rounded_tr
+rounded_br
+rounded_bl
+radius_top
+radius_bottom
+radius_left
+radius_right
+bg_x
+bg_y
+bg_size_x
+bg_size_y
+bg_color
+bg_image
+bg_repeat
+bg_pos
+bg_attachment
+bg_clip
+bg_origin
+bg_size
 ```
 </details>
 
 ---
 
 ## Comparison: CamelCase vs Snake_case
+
 | CSS Property | CamelCase | Snake_case |
 |---|---|---|
 | background-color | backgroundColor | background_color |
@@ -430,14 +609,26 @@ color_mix
 | justify-content | justifyContent | justify_content |
 | grid-template-columns | gridTemplateColumns | grid_template_columns |
 | transition-property | transitionProperty | transition_property |
+| max-h (1.2.5) | maxH | max_h |
+| border-x (1.2.5) | borderX | border_x |
+| bg-size (1.2.5) | bgSize | bg_size |
+| rounded-tl (1.2.5) | roundedTl | rounded_tl |
+
 ## Version Compatibility
- * FSCSS 1.1.20+ - Fully supported (recommended)
+
+ * FSCSS 1.2.5+ - Fully supported, including shorthand names (recommended)
+ * FSCSS 1.1.20+ - Supported (standard properties only)
  * FSCSS 1.1.16+ - Supported
  * Earlier versions - Use legacy import syntax
----
-## Contributing
-Feel free to submit issues or pull requests to add more properties or improve the library.
-## License
-MIT
-Made with ❤️ for the FSCSS community
 
+---
+
+## Contributing
+
+Feel free to submit issues or pull requests to add more properties or improve the library.
+
+## License
+
+MIT
+
+Made with ❤️  
