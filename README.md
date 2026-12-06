@@ -25,11 +25,9 @@ This library provides a clean and readable way to write CSS in FSCSS using snake
 /* Import the snake_case converter */
 @import((snake_case) from snake_case)
 
-/* Or import everything */
-@import((*) from snake_case)
 ```
 
-### Legacy Import (FSCSS system)
+### Legacy Import (older FSCSS system)
 
 ```css
 @import(exec(_init snake_case))
@@ -40,7 +38,7 @@ This library provides a clean and readable way to write CSS in FSCSS using snake
 ### Basic Example
 
 ```css
-@import((*) from snake_case)
+@import((snake_case) from snake_case)
 
 body {
   background_color: #f0f0f0;
