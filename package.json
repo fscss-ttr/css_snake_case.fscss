@@ -1,7 +1,7 @@
 {
   "name": "snake_case",
   "version": "2.0.0",
-  "description": "FSCSS library for writing CSS properties in snake_case notation, automatically converting to standard kebab-case equivalents. Covers 400+ CSS properties.",
+  "description": "FSCSS library for writing CSS properties in snake_case notation, automatically converting to standard kebab-case equivalents. Covers 400+ CSS & FSCSS properties.",
   "extension": "fscss",
   "fscss_version": "^1.1.16",
   "blocked_methods": [],
@@ -23,7 +23,7 @@
     "remote": "./snake_case.fscss"
   },
   "author": {
-    "name": "figsh"
+    "name": "fscss-ttr"
   },
   "keywords": [
     "fscss",
